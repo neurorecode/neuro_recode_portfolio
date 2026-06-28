@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400;1,500&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'General Sans', system-ui, sans-serif; background: #FAF7F3; color: #241033; -webkit-font-smoothing: antialiased; text-wrap: pretty; }
+a { text-decoration: none; color: inherit; }
+@keyframes heroIn { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</helmet>
+
+<!-- ══ NAV ══ -->
+<nav data-nav style="position:sticky;top:0;z-index:200;background:#FAF7F3;transition:background 220ms ease-out,box-shadow 220ms ease-out">
+  <div style="max-width:1180px;margin:0 auto;padding:0 40px;height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px">
+    <a href="/" style="flex-shrink:0">
+      <img src="uploads/neuro-recode-primary-transparent.png" alt="Neuro Recode" style="height:38px;width:auto;display:block">
+    </a>
+    <div data-nav-links style="display:flex;gap:22px;align-items:center">
+      <a href="#method" style="font-size:14px;font-weight:500;color:#5A4E66;transition:color 200ms" style-hover="color:#4A1E78">The method</a>
+      <a href="#who" style="font-size:14px;font-weight:500;color:#5A4E66;transition:color 200ms" style-hover="color:#4A1E78">Who we serve</a>
+      <a href="/the-company" style="font-size:14px;font-weight:500;color:#5A4E66;transition:color 200ms" style-hover="color:#4A1E78">The company</a>
+      <a href="#stories" style="font-size:14px;font-weight:500;color:#5A4E66;transition:color 200ms" style-hover="color:#4A1E78">Stories</a>
+      <a href="#science" style="font-size:14px;font-weight:500;color:#5A4E66;transition:color 200ms" style-hover="color:#4A1E78">The science</a>
+      <a href="/resources" style="font-size:14px;font-weight:500;color:#5A4E66;transition:color 200ms" style-hover="color:#4A1E78">Resources</a>
+      <a href="/careers" style="font-size:14px;font-weight:500;color:#5A4E66;transition:color 200ms" style-hover="color:#4A1E78">Careers</a>
+    </div>
+    <a data-nav-cta href="https://vsl.neurorecode.in" target="_blank" rel="noopener" style="flex-shrink:0;background:#4A1E78;color:#F0BE5C;padding:11px 22px;border-radius:12px;font-size:13px;font-weight:600;letter-spacing:-0.005em;white-space:nowrap;display:inline-block;transition:transform 220ms ease-out,box-shadow 220ms ease-out" style-hover="transform:translateY(-2px);box-shadow:0 8px 24px rgba(74,30,120,0.32)">Start with the free training →</a>
+    <button data-hamburger onClick="{{ toggleMenu }}" style="display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;align-items:center;justify-content:center;flex-shrink:0">
+      <span style="display:block;width:22px;height:2px;background:#241033;border-radius:2px;transition:transform 300ms ease,opacity 300ms ease,background 220ms"></span>
+      <span style="display:block;width:22px;height:2px;background:#241033;border-radius:2px;transition:transform 300ms ease,opacity 300ms ease,background 220ms"></span>
+      <span style="display:block;width:22px;height:2px;background:#241033;border-radius:2px;transition:transform 300ms ease,opacity 300ms ease,background 220ms"></span>
+    </button>
+  </div>
+  <div data-mobile-menu style="display:none;position:absolute;left:0;right:0;background:#4A1E78;flex-direction:column;padding:8px 24px 20px;z-index:199;box-shadow:0 8px 32px rgba(36,16,51,0.25)">
+    <a href="#method" style="font-size:15px;font-weight:500;color:rgba(250,247,243,0.85);padding:12px 0;border-bottom:1px solid rgba(250,247,243,0.08);display:block">The method</a>
+    <a href="#who" style="font-size:15px;font-weight:500;color:rgba(250,247,243,0.85);padding:12px 0;border-bottom:1px solid rgba(250,247,243,0.08);display:block">Who we serve</a>
+    <a href="/the-company" style="font-size:15px;font-weight:500;color:rgba(250,247,243,0.85);padding:12px 0;border-bottom:1px solid rgba(250,247,243,0.08);display:block">The company</a>
+    <a href="#stories" style="font-size:15px;font-weight:500;color:rgba(250,247,243,0.85);padding:12px 0;border-bottom:1px solid rgba(250,247,243,0.08);display:block">Stories</a>
+    <a href="#science" style="font-size:15px;font-weight:500;color:rgba(250,247,243,0.85);padding:12px 0;border-bottom:1px solid rgba(250,247,243,0.08);display:block">The science</a>
+    <a href="/resources" style="font-size:15px;font-weight:500;color:rgba(250,247,243,0.85);padding:12px 0;border-bottom:1px solid rgba(250,247,243,0.08);display:block">Resources</a>
+    <a href="/careers" style="font-size:15px;font-weight:500;color:rgba(250,247,243,0.85);padding:12px 0;border-bottom:1px solid rgba(250,247,243,0.08);display:block">Careers</a>
+    <a href="https://vsl.neurorecode.in" target="_blank" rel="noopener" style="margin-top:16px;background:#F0BE5C;color:#241033;padding:13px 24px;border-radius:12px;font-size:15px;font-weight:700;text-align:center;display:block">Start with the free training →</a>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section data-hero style="background:#FAF7F3;padding:112px 40px 96px;position:relative;overflow:hidden;min-height:88vh;display:flex;align-items:center">
+  <div style="position:absolute;right:-20px;top:50%;transform:translateY(-55%);width:500px;height:500px;pointer-events:none;opacity:0.11" aria-hidden="true">
+    <svg width="500" height="500" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <circle cx="250" cy="250" r="208" stroke="#4A1E78" stroke-width="1.5"/>
+      <circle cx="250" cy="44" r="13" fill="#4A1E78"/>
+      <circle cx="456" cy="310" r="13" fill="#4A1E78"/>
+      <circle cx="370" cy="464" r="13" fill="#4A1E78"/>
+      <circle cx="90" cy="408" r="13" fill="#4A1E78"/>
+      <circle cx="66" cy="170" r="10" fill="#4A1E78"/>
+      <path d="M250 44 C338 102 428 188 456 310" stroke="#4A1E78" stroke-width="1.5"/>
+      <path d="M456 310 C434 398 400 438 370 464" stroke="#4A1E78" stroke-width="1.5"/>
+      <path d="M370 464 C274 504 166 476 90 408" stroke="#4A1E78" stroke-width="1.5"/>
+      <path d="M90 408 C42 344 46 254 66 170" stroke="#4A1E78" stroke-width="1.5"/>
+      <path d="M66 170 C108 80 178 46 250 44" stroke="#4A1E78" stroke-width="1.5"/>
+      <line x1="250" y1="44" x2="90" y2="408" stroke="#4A1E78" stroke-width="0.8" opacity="0.5"/>
+      <line x1="456" y1="310" x2="66" y2="170" stroke="#4A1E78" stroke-width="0.8" opacity="0.5"/>
+      <line x1="250" y1="44" x2="370" y2="464" stroke="#4A1E78" stroke-width="0.6" opacity="0.35"/>
+    </svg>
+  </div>
+  <div style="max-width:1180px;margin:0 auto;width:100%;position:relative">
+    <div data-hero-content style="max-width:640px;animation:heroIn 700ms cubic-bezier(.16,1,.3,1) both">
+      <p style="font-size:11px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#D4A24C;margin-bottom:20px">For working professionals · Delivered in Tanglish</p>
+      <h1 style="font-size:clamp(42px,4.8vw,66px);font-weight:700;line-height:1.05;letter-spacing:-0.01em;color:#241033;margin-bottom:24px">Eliminate anxiety at the root —<br>and get your life back.</h1>
+      <p style="font-size:20px;font-weight:400;line-height:1.6;color:#5A4E66;margin-bottom:40px;max-width:540px">A science-based 3-step method built on neuroscience, NLP, and clinical hypnotherapy. Designed to resolve anxiety — not manage it forever.</p>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:36px">
+        <a href="https://vsl.neurorecode.in" target="_blank" rel="noopener" style="background:#4A1E78;color:#F0BE5C;padding:15px 32px;border-radius:12px;font-size:15px;font-weight:600;letter-spacing:-0.005em;display:inline-block;transition:transform 220ms ease-out,box-shadow 220ms ease-out" style-hover="transform:translateY(-2px);box-shadow:0 12px 36px rgba(74,30,120,0.32)">Start with the free training →</a>
+        <a href="#method" style="color:#4A1E78;border:1.5px solid rgba(74,30,120,0.25);padding:14px 30px;border-radius:12px;font-size:15px;font-weight:500;display:inline-block;transition:border-color 220ms,background 220ms" style-hover="border-color:#4A1E78;background:rgba(74,30,120,0.04)">How the method works ↓</a>
+      </div>
+      <p style="font-size:13px;color:#5A4E66;letter-spacing:0.01em">815+ working professionals helped &nbsp;·&nbsp; Root-cause method, not coping tools &nbsp;·&nbsp; Delivered in your language</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROBLEM RECOGNITION ══ -->
+<section data-reveal style="background:#EDE7F2;padding:96px 40px">
+  <div style="max-width:720px;margin:0 auto;text-align:center">
+    <p style="font-size:11px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#D4A24C;margin-bottom:20px">The pattern you know too well</p>
+    <h2 style="font-size:clamp(28px,3.2vw,42px);font-weight:600;line-height:1.15;letter-spacing:-0.005em;color:#241033;margin-bottom:28px">You're high-functioning on the outside.<br>Exhausted on the inside.</h2>
+    <p style="font-size:17px;line-height:1.75;color:#5A4E66;margin-bottom:20px">You close deals, hit targets, look after everyone — and at 3 a.m. your chest is tight, your mind won't switch off, and the next morning starts with the same dread. Meditation apps slowed it down. Therapy helped you talk about it. Medication made it manageable.</p>
+    <p style="font-size:17px;font-weight:600;line-height:1.75;color:#241033;margin-bottom:36px">But nothing made it stop.</p>
+    <blockquote style="font-family:'Lora',Georgia,serif;font-style:italic;font-size:22px;line-height:1.5;border-left:3px solid #D4A24C;padding:4px 0 4px 24px;text-align:left;color:#241033;margin:0 auto 32px;max-width:560px">"It's not in your head. It's a pattern in your nervous system. And a nervous system can be rewired."</blockquote>
+    <p style="font-size:17px;line-height:1.75;color:#241033">That is what Neuro Recode does. Not management. Not coping. <strong>Elimination.</strong></p>
+  </div>
+</section>
+
+<!-- ══ THE METHOD ══ -->
+<section id="method" data-reveal style="background:#FAF7F3;padding:96px 40px">
+  <div style="max-width:1180px;margin:0 auto">
+    <div style="text-align:center;max-width:640px;margin:0 auto 60px">
+      <p style="font-size:11px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#D4A24C;margin-bottom:16px">The 3-Step Anxiety Re-Code Protocol™</p>
+      <h2 style="font-size:clamp(28px,3.2vw,40px);font-weight:600;line-height:1.15;letter-spacing:-0.005em;color:#241033;margin-bottom:20px">How we eliminate anxiety at the root.</h2>
+      <p style="font-size:18px;line-height:1.6;color:#5A4E66">A structured protocol — not a vibe, not a feeling. Each step has a clear mechanism, a measurable shift, and builds on the one before it.</p>
+    </div>
+    <div data-grid="3col" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:52px">
+      <div style="background:#4A1E78;border-radius:24px;padding:40px 34px;position:relative;overflow:hidden;transition:transform 220ms ease-out,box-shadow 220ms ease-out" style-hover="transform:translateY(-4px);box-shadow:0 28px 64px -16px rgba(74,30,120,0.5)">
+        <div style="position:absolute;top:-28px;right:-28px;width:128px;height:128px;background:rgba(240,190,92,0.07);border-radius:50%" aria-hidden="true"></div>
+        <p style="font-family:'Bricolage Grotesque',sans-serif;font-size:80px;font-weight:700;line-height:1;letter-spacing:-0.02em;color:#F0BE5C;margin-bottom:16px;opacity:0.85">01</p>
+        <h3 style="font-size:26px;font-weight:600;color:#FAF7F3;margin-bottom:10px;letter-spacing:-0.01em">Decode</h3>
+        <p style="font-family:'Lora',Georgia,serif;font-style:italic;font-size:16px;color:rgba(250,247,243,0.65);margin-bottom:20px;line-height:1.55">Find the silent root cause that started the pattern.</p>
+        <p style="font-size:14px;line-height:1.75;color:rgba(250,247,243,0.55)">Subconscious mapping using NLP timeline work and clinical hypnotherapy. We locate the original imprint — not the surface trigger.</p>
+      </div>
+      <div style="background:#4A1E78;border-radius:24px;padding:40px 34px;position:relative;overflow:hidden;transition:transform 220ms ease-out,box-shadow 220ms ease-out" style-hover="transform:translateY(-4px);box-shadow:0 28px 64px -16px rgba(74,30,120,0.5)">
+        <div style="position:absolute;top:-28px;right:-28px;width:128px;height:128px;background:rgba(240,190,92,0.07);border-radius:50%" aria-hidden="true"></div>
+        <p style="font-family:'Bricolage Grotesque',sans-serif;font-size:80px;font-weight:700;line-height:1;letter-spacing:-0.02em;color:#F0BE5C;margin-bottom:16px;opacity:0.85">02</p>
+        <h3 style="font-size:26px;font-weight:600;color:#FAF7F3;margin-bottom:10px;letter-spacing:-0.01em">Rewire</h3>
+        <p style="font-family:'Lora',Georgia,serif;font-style:italic;font-size:16px;color:rgba(250,247,243,0.65);margin-bottom:20px;line-height:1.55">Replace the anxious neural circuit with a calm one.</p>
+        <p style="font-size:14px;line-height:1.75;color:rgba(250,247,243,0.55)">Direct re-imprinting of the subconscious mind. The old loop is dissolved; a new default is installed. This is where the change actually happens.</p>
+      </div>
+      <div style="background:#4A1E78;border-radius:24px;padding:40px 34px;position:relative;overflow:hidden;transition:transform 220ms ease-out,box-shadow 220ms ease-out" style-hover="transform:translateY(-4px);box-shadow:0 28px 64px -16px rgba(74,30,120,0.5)">
+        <div style="position:absolute;top:-28px;right:-28px;width:128px;height:128px;background:rgba(240,190,92,0.07);border-radius:50%" aria-hidden="true"></div>
+        <p style="font-family:'Bricolage Grotesque',sans-serif;font-size:80px;font-weight:700;line-height:1;letter-spacing:-0.02em;color:#F0BE5C;margin-bottom:16px;opacity:0.85">03</p>
+        <h3 style="font-size:26px;font-weight:600;color:#FAF7F3;margin-bottom:10px;letter-spacing:-0.01em">Reinforce</h3>
+        <p style="font-family:'Lora',Georgia,serif;font-style:italic;font-size:16px;color:rgba(250,247,243,0.65);margin-bottom:20px;line-height:1.55">Lock the new pattern in as the default — for life.</p>
+        <p style="font-size:14px;line-height:1.75;color:rgba(250,247,243,0.55)">Anchoring, integration, and a 90-day reinforcement window. The new state stops being a "skill you use" and becomes "who you are."</p>
+      </div>
+    </div>
+    <div style="text-align:center">
+      <p style="font-family:'Lora',Georgia,serif;font-style:italic;font-size:22px;line-height:1.5;color:#241033;margin-bottom:24px">"Decode the cause. Rewire the wiring. Reinforce the new default. That's the whole map."</p>
+      <a href="/method" style="font-size:15px;font-weight:600;color:#4A1E78;letter-spacing:-0.005em;transition:opacity 220ms" style-hover="opacity:0.6">See the method in detail →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHY THIS WORKS ══ -->
+<section data-reveal style="background:#FAF7F3;padding:96px 40px;border-top:1px solid rgba(90,78,102,0.08)">
+  <div style="max-width:1180px;margin:0 auto">
+    <div style="margin-bottom:48px">
+      <p style="font-size:11px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#D4A24C;margin-bottom:16px">What makes us different</p>
+      <h2 style="font-size:clamp(28px,3.2vw,40px);font-weight:600;line-height:1.15;letter-spacing:-0.005em;color:#241033;max-width:560px">The reason management failed wasn't your fault.</h2>
+    </div>
+    <div data-grid="2col" style="display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start">
+      <div style="background:#EDE7F2;border-radius:16px;padding:36px">
+        <h3 style="font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#5A4E66;margin-bottom:24px">Management approaches</h3>
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;gap:14px;align-items:flex-start">
+            <span style="width:18px;height:2px;background:#8A7E96;flex-shrink:0;margin-top:9px;opacity:0.5"></span>
+            <div><p style="font-size:15px;font-weight:500;color:#5A4E66;margin-bottom:3px">Meditation &amp; breath-work</p><p style="font-size:13px;color:#8A7E96;line-height:1.55">Calms the body, doesn't change the wiring</p></div>
+          </div>
+          <div style="display:flex;gap:14px;align-items:flex-start">
+            <span style="width:18px;height:2px;background:#8A7E96;flex-shrink:0;margin-top:9px;opacity:0.5"></span>
+            <div><p style="font-size:15px;font-weight:500;color:#5A4E66;margin-bottom:3px">Talk therapy</p><p style="font-size:13px;color:#8A7E96;line-height:1.55">Helps you understand, doesn't dissolve the pattern</p></div>
+          </div>
+          <div style="display:flex;gap:14px;align-items:flex-start">
+            <span style="width:18px;height:2px;background:#8A7E96;flex-shrink:0;margin-top:9px;opacity:0.5"></span>
+            <div><p style="font-size:15px;font-weight:500;color:#5A4E66;margin-bottom:3px">Medication</p><p style="font-size:13px;color:#8A7E96;line-height:1.55">Quiets the symptom while the cause stays in place</p></div>
+          </div>
+          <div style="display:flex;gap:14px;align-items:flex-start">
+            <span style="width:18px;height:2px;background:#8A7E96;flex-shrink:0;margin-top:9px;opacity:0.5"></span>
+            <div><p style="font-size:15px;font-weight:500;color:#5A4E66;margin-bottom:3px">Self-help content</p><p style="font-size:13px;color:#8A7E96;line-height:1.55">Gives you language, not a protocol</p></div>
+          </div>
+          <div style="display:flex;gap:14px;align-items:flex-start">
+            <span style="width:18px;height:2px;background:#8A7E96;flex-shrink:0;margin-top:9px;opacity:0.5"></span>
+            <div><p style="font-size:15px;font-weight:500;color:#5A4E66;margin-bottom:3px">Coping techniques</p><p style="font-size:13px;color:#8A7E96;line-height:1.55">Useful tools, but you're still managing forever</p></div>
+          </div>
+        </div>
+      </div>
+      <div style="background:#241033;border-radius:16px;padding:36px;box-shadow:0 18px 48px -24px rgba(36,16,51,0.3)">
+        <h3 style="font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#F0BE5C;margin-bottom:24px">Root-cause elimination</h3>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <div style="width:6px;height:6px;background:#F0BE5C;border-radius:50%;flex-shrink:0;margin-top:8px"></div>
+            <p style="font-size:15px;line-height:1.65;color:#FAF7F3">Locates the original subconscious imprint that started the loop</p>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <div style="width:6px;height:6px;background:#F0BE5C;border-radius:50%;flex-shrink:0;margin-top:8px"></div>
+            <p style="font-size:15px;line-height:1.65;color:#FAF7F3">Resolves it directly using NLP + clinical hypnotherapy</p>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <div style="width:6px;height:6px;background:#F0BE5C;border-radius:50%;flex-shrink:0;margin-top:8px"></div>
+            <p style="font-size:15px;line-height:1.65;color:#FAF7F3">Rewires the neural circuit so the trigger stops firing the alarm</p>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <div style="width:6px;height:6px;background:#F0BE5C;border-radius:50%;flex-shrink:0;margin-top:8px"></div>
+            <p style="font-size:15px;line-height:1.65;color:#FAF7F3">Reinforces the new default until it's automatic</p>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <div style="width:6px;height:6px;background:#F0BE5C;border-radius:50%;flex-shrink:0;margin-top:8px"></div>
+            <p style="font-size:15px;font-weight:600;line-height:1.65;color:#F0BE5C">You don't "manage" anymore — there's nothing left to manage</p>
+          </div>
+        </div>
+        <div style="margin-top:28px;padding-top:24px;border-top:1px solid rgba(250,247,243,0.1)">
+          <p style="font-family:'Lora',serif;font-style:italic;font-size:17px;line-height:1.55;color:rgba(250,247,243,0.65);border-left:2px solid #D4A24C;padding-left:16px">"Management keeps you stuck. Elimination sets you free."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STATS BAND ══ -->
+<section data-reveal data-stats-band style="background:#241033;padding:80px 40px">
+  <div style="max-width:1180px;margin:0 auto">
+    <div data-grid="3col-stats" style="display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:28px">
+      <div style="text-align:center;padding:36px 32px;border-right:1px solid rgba(250,247,243,0.07)">
+        <p style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(60px,5.5vw,88px);font-weight:700;line-height:1;letter-spacing:-0.02em;color:#F0BE5C;margin-bottom:12px">815+</p>
+        <p style="font-size:16px;color:rgba(250,247,243,0.58);line-height:1.55">Working professionals helped through the method</p>
+      </div>
+      <div style="text-align:center;padding:36px 32px;border-right:1px solid rgba(250,247,243,0.07)">
+        <p style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(60px,5.5vw,88px);font-weight:700;line-height:1;letter-spacing:-0.02em;color:#F0BE5C;margin-bottom:12px">2,500+</p>
+        <p style="font-size:16px;color:rgba(250,247,243,0.58);line-height:1.55">Members in our learning community</p>
+      </div>
+      <div style="text-align:center;padding:36px 32px">
+        <p style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(60px,5.5vw,88px);font-weight:700;line-height:1;letter-spacing:-0.02em;color:#F0BE5C;margin-bottom:12px">3 yrs</p>
+        <p style="font-size:16px;color:rgba(250,247,243,0.58);line-height:1.55">Building the protocol with a single focus — anxiety</p>
+      </div>
+    </div>
+    <p style="font-size:12px;color:#5A4E66;text-align:center;line-height:1.6;font-style:italic">All figures from our own files. We don't quote success percentages — they're misleading at best and triggering at worst. Read the stories instead.</p>
+  </div>
+</section>
+
+<!-- ══ STORIES ══ -->
+<section id="stories" data-reveal style="background:#FAF7F3;padding:96px 40px">
+  <div style="max-width:1180px;margin:0 auto">
+    <div style="margin-bottom:56px">
+      <p style="font-size:11px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#D4A24C;margin-bottom:16px">Stories from professionals like you</p>
+      <h2 style="font-size:clamp(28px,3.2vw,40px);font-weight:600;line-height:1.15;letter-spacing:-0.005em;color:#241033;margin-bottom:16px">What changes when the pattern resolves.</h2>
+      <p style="font-size:18px;line-height:1.6;color:#5A4E66;max-width:540px">Real transformations, told with consent and dignity. We don't promise specific outcomes — we share what actually happened.</p>
+    </div>
+    <div data-grid="3col" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:48px">
+
+      <!-- Story 1 -->
+      <div style="background:#ffffff;border-radius:16px;padding:34px 30px;box-shadow:0 18px 48px -24px rgba(36,16,51,0.1)">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid rgba(90,78,102,0.1)">
+          <div style="width:44px;height:44px;border-radius:50%;background:#4A1E78;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:17px;font-weight:700;color:#F0BE5C">R</span></div>
+          <p style="font-size:11px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:#5A4E66;line-height:1.5">Ravi · IT Manager<br>Chennai</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div><p style="font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#D4A24C;margin-bottom:5px">1. The pattern</p><p style="font-size:14px;line-height:1.65;color:#5A4E66">Sleep had become unreliable. Sunday evenings were the worst — the dread before Monday's leadership review.</p></div>
+          <div><p style="font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#D4A24C;margin-bottom:5px">2. What he'd tried</p><p style="font-size:14px;line-height:1.65;color:#5A4E66">Meditation apps. A counsellor for six months. A low-dose SSRI. All helped a bit, nothing stopped it.</p></div>
+          <div><p style="font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#D4A24C;margin-bottom:5px">3. What shifted</p><p style="font-size:14px;line-height:1.65;color:#5A4E66">The Decode session located an imprint from age 11 — a school assembly where he froze. The pattern had been running on that one moment for 26 years.</p></div>
+          <div><p style="font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#D4A24C;margin-bottom:5px">4. The new default</p><p style="font-size:14px;line-height:1.65;color:#5A4E66">Sunday evenings are ordinary now. The reviews are still demanding — the dread isn't there.</p></div>
+          <blockquote style="font-family:'Lora',Georgia,serif;font-style:italic;font-size:15px;line-height:1.6;border-left:2px solid #D4A24C;padding-left:14px;color:#241033;margin-top:2px">"I didn't realise how loud my own head was until it went quiet."</blockquote>
+        </div>
+      </div>
+
+      <!-- Story 2 -->
+      <div style="background:#ffffff;border-radius:16px;padding:34px 30px;box-shadow:0 18px 48px -24px rgba(36,16,51,0.1)">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid rgba(90,78,102,0.1)">
+          <div style="width:44px;height:44px;border-radius:50%;background:#4A1E78;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:17px;font-weight:700;color:#F0BE5C">M</span></div>
+          <p style="font-size:11px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:#5A4E66;line-height:1.5">Meena · Senior Manager<br>Bangalore</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div><p style="font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#D4A24C;margin-bottom:5px">1. The pattern</p><p style="font-size:14px;line-height:1.65;color:#5A4E66">Every presentation came with a week of anxiety and two days of aftermath. The dread was out of proportion to the event.</p></div>
+          <div><p style="font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#D4A24C;margin-bottom:5px">2. What she'd tried</p><p style="font-size:14px;line-height:1.65;color:#5A4E66">A public speaking coach. Two rounds of therapy. Mindfulness. The anxiety showed up at every presentation, on schedule.</p></div>
+          <div><p style="font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#D4A24C;margin-bottom:5px">3. What shifted</p><p style="font-size:14px;line-height:1.65;color:#5A4E66">Three sessions in, the pre-presentation spiral simply didn't start. She noticed it was missing before she noticed she was calm.</p></div>
+          <div><p style="font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#D4A24C;margin-bottom:5px">4. The new default</p><p style="font-size:14px;line-height:1.65;color:#5A4E66">Presentations feel like work now. Not like a threat. That changed the quality of every meeting she runs.</p></div>
+          <blockquote style="font-family:'Lora',Georgia,serif;font-style:italic;font-size:15px;line-height:1.6;border-left:2px solid #D4A24C;padding-left:14px;color:#241033;margin-top:2px">"I stopped preparing for the anxiety. I just prepared for the presentation."</blockquote>
+        </div>
+      </div>
+
+      <!-- Story 3 -->
+      <div style="background:#ffffff;border-radius:16px;padding:34px 30px;box-shadow:0 18px 48px -24px rgba(36,16,51,0.1)">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid rgba(90,78,102,0.1)">
+          <div style="width:44px;height:44px;border-radius:50%;background:#4A1E78;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:17px;font-weight:700;color:#F0BE5C">A</span></div>
+          <p style="font-size:11px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:#5A4E66;line-height:1.5">Arun · Founder<br>Hyderabad</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div><p style="font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#D4A24C;margin-bottom:5px">1. The pattern</p><p style="font-size:14px;line-height:1.65;color:#5A4E66">The company was growing. The chest tightness was getting louder. Every decision felt like a potential catastrophe.</p></div>
+          <div><p style="font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#D4A24C;margin-bottom:5px">2. What he'd tried</p><p style="font-size:14px;line-height:1.65;color:#5A4E66">An executive coach. Journaling. A two-week digital detox. The alarm came back with him from the retreat.</p></div>
+          <div><p style="font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#D4A24C;margin-bottom:5px">3. What shifted</p><p style="font-size:14px;line-height:1.65;color:#5A4E66">Decode found a pattern formed at 14, in a family business crisis he'd watched but couldn't control. His nervous system had been braced ever since.</p></div>
+          <div><p style="font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#D4A24C;margin-bottom:5px">4. The new default</p><p style="font-size:14px;line-height:1.65;color:#5A4E66">He leads from clarity now, not bracing. The company is still demanding — the catastrophising is gone.</p></div>
+          <blockquote style="font-family:'Lora',Georgia,serif;font-style:italic;font-size:15px;line-height:1.6;border-left:2px solid #D4A24C;padding-left:14px;color:#241033;margin-top:2px">"I thought the anxiety was part of being a founder. Turns out it was just a 14-year-old pattern."</blockquote>
+        </div>
+      </div>
+
+    </div>
+    <div style="text-align:center">
+      <a href="/stories" style="font-size:15px;font-weight:600;color:#4A1E78;letter-spacing:-0.005em;transition:opacity 220ms" style-hover="opacity:0.6">Read more stories →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ THE SCIENCE ══ -->
+<section id="science" data-reveal style="background:#EDE7F2;padding:96px 40px">
+  <div data-grid="science" style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:80px;align-items:center">
+    <div style="display:flex;justify-content:center">
+      <svg width="280" height="400" viewBox="0 0 280 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="14" width="240" height="60" rx="12" fill="#4A1E78"/>
+        <text x="140" y="39" style="font-family:sans-serif;font-size:9px;font-weight:700;fill:#F0BE5C;letter-spacing:1.8px" text-anchor="middle">HYPOTHALAMUS</text>
+        <text x="140" y="57" style="font-family:Georgia,serif;font-size:11px;font-style:italic;fill:rgba(250,247,243,.62)" text-anchor="middle">detects the trigger</text>
+        <line x1="140" y1="74" x2="140" y2="148" stroke="#D4A24C" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <polygon points="132,148 148,148 140,162" fill="#D4A24C"/>
+        <text x="155" y="114" style="font-family:sans-serif;font-size:9px;fill:#5A4E66">signals ↓</text>
+        <rect x="20" y="162" width="240" height="60" rx="12" fill="#4A1E78"/>
+        <text x="140" y="187" style="font-family:sans-serif;font-size:9px;font-weight:700;fill:#F0BE5C;letter-spacing:1.8px" text-anchor="middle">PITUITARY GLAND</text>
+        <text x="140" y="205" style="font-family:Georgia,serif;font-size:11px;font-style:italic;fill:rgba(250,247,243,.62)" text-anchor="middle">releases ACTH hormone</text>
+        <line x1="140" y1="222" x2="140" y2="296" stroke="#D4A24C" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <polygon points="132,296 148,296 140,310" fill="#D4A24C"/>
+        <text x="155" y="262" style="font-family:sans-serif;font-size:9px;fill:#5A4E66">activates ↓</text>
+        <rect x="20" y="310" width="240" height="60" rx="12" fill="#4A1E78"/>
+        <text x="140" y="335" style="font-family:sans-serif;font-size:9px;font-weight:700;fill:#F0BE5C;letter-spacing:1.8px" text-anchor="middle">ADRENAL GLANDS</text>
+        <text x="140" y="353" style="font-family:Georgia,serif;font-size:11px;font-style:italic;fill:rgba(250,247,243,.62)" text-anchor="middle">floods cortisol into blood</text>
+        <path d="M260 340 Q280 340 280 222 Q280 104 260 44" stroke="rgba(212,162,76,.3)" stroke-width="1.5" stroke-dasharray="3 5" fill="none"/>
+        <text x="140" y="392" style="font-family:sans-serif;font-size:8px;fill:#5A4E66;letter-spacing:2.5px" text-anchor="middle">THE HPA AXIS</text>
+      </svg>
+    </div>
+    <div>
+      <p style="font-size:11px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#D4A24C;margin-bottom:16px">The mechanism, in plain language</p>
+      <h2 style="font-size:clamp(26px,3vw,38px);font-weight:600;line-height:1.15;letter-spacing:-0.005em;color:#241033;margin-bottom:24px">Anxiety is not a personality.<br>It's a circuit.</h2>
+      <p style="font-size:16px;line-height:1.75;color:#5A4E66;margin-bottom:20px">When you get triggered — by a sound, a memory, a feeling in your body — your brain fires an alarm through the HPA axis. The amygdala flags fear. Cortisol floods your blood. The prefrontal cortex goes quiet, and the older brain takes over.</p>
+      <p style="font-size:16px;line-height:1.75;color:#5A4E66;margin-bottom:32px">Until the circuit itself is rewired, no temporary fix will ever stop it. That is exactly what the 3-step protocol does.</p>
+      <a href="/the-science" style="font-size:15px;font-weight:600;color:#4A1E78;letter-spacing:-0.005em;transition:opacity 220ms" style-hover="opacity:0.6">Read the full science →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHO IS THIS FOR ══ -->
+<section id="who" data-reveal style="background:#FAF7F3;padding:96px 40px">
+  <div style="max-width:1180px;margin:0 auto">
+    <div style="margin-bottom:48px">
+      <p style="font-size:11px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#D4A24C;margin-bottom:16px">Who this is for</p>
+      <h2 style="font-size:clamp(28px,3.2vw,40px);font-weight:600;line-height:1.15;letter-spacing:-0.005em;color:#241033;max-width:560px">Working professionals carrying a load most people can't see.</h2>
+    </div>
+    <div data-chips style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:48px">
+      <span style="border:1.5px solid #D4A24C;border-radius:100px;padding:10px 22px;font-size:14px;font-weight:500;color:#5A4E66">Founders &amp; business owners</span>
+      <span style="border:1.5px solid #D4A24C;border-radius:100px;padding:10px 22px;font-size:14px;font-weight:500;color:#5A4E66">Senior managers &amp; leaders</span>
+      <span style="border:1.5px solid #D4A24C;border-radius:100px;padding:10px 22px;font-size:14px;font-weight:500;color:#5A4E66">Doctors, lawyers, finance professionals</span>
+      <span style="border:1.5px solid #D4A24C;border-radius:100px;padding:10px 22px;font-size:14px;font-weight:500;color:#5A4E66">IT engineers in high-stakes roles</span>
+      <span style="border:1.5px solid #D4A24C;border-radius:100px;padding:10px 22px;font-size:14px;font-weight:500;color:#5A4E66">High-functioning parents</span>
+      <span style="border:1.5px solid rgba(74,30,120,0.3);border-radius:100px;padding:10px 22px;font-size:14px;font-weight:500;color:#4A1E78;background:rgba(74,30,120,0.05)">Anyone who's "fine" — and isn't</span>
+    </div>
+    <a href="/who-we-serve" style="font-size:15px;font-weight:600;color:#4A1E78;letter-spacing:-0.005em;transition:opacity 220ms" style-hover="opacity:0.6">See if this fits your situation →</a>
+  </div>
+</section>
+
+<!-- ══ PRIMARY CTA BLOCK ══ -->
+<section id="training" data-reveal style="background:#4A1E78;padding:96px 40px;position:relative;overflow:hidden">
+  <div style="position:absolute;top:-130px;right:-130px;width:520px;height:520px;background:radial-gradient(circle, rgba(240,190,92,0.16) 0%, transparent 62%);border-radius:50%;pointer-events:none" aria-hidden="true"></div>
+  <div style="position:absolute;bottom:-100px;left:-100px;width:360px;height:360px;background:radial-gradient(circle, rgba(212,162,76,0.1) 0%, transparent 65%);border-radius:50%;pointer-events:none" aria-hidden="true"></div>
+  <div style="max-width:680px;margin:0 auto;text-align:center;position:relative">
+    <p style="font-size:11px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:rgba(240,190,92,0.6);margin-bottom:20px">Start here</p>
+    <h2 style="font-size:clamp(28px,3.5vw,44px);font-weight:600;line-height:1.15;letter-spacing:-0.005em;color:#FAF7F3;margin-bottom:20px">The free training is where everyone begins.</h2>
+    <p style="font-size:18px;line-height:1.65;color:rgba(250,247,243,0.68);margin-bottom:40px">Sixty minutes. In your language. You'll learn how anxiety actually works in your nervous system, why the things you've tried didn't last, and the three-step path out of it.</p>
+    <a href="https://vsl.neurorecode.in" target="_blank" rel="noopener" style="background:#F0BE5C;color:#241033;padding:17px 44px;border-radius:12px;font-size:16px;font-weight:700;letter-spacing:-0.01em;display:inline-block;transition:transform 220ms ease-out,box-shadow 220ms ease-out" style-hover="transform:translateY(-2px);box-shadow:0 14px 44px rgba(240,190,92,0.42)">Start with the free training →</a>
+    <p style="font-size:13px;color:rgba(250,247,243,0.38);margin-top:20px">No spam. No upsells inside the training. No pricing pressure.</p>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer style="background:#241033">
+  <div style="max-width:1180px;margin:0 auto;padding:64px 40px 0">
+    <div data-grid="4col" style="display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;padding-bottom:52px;border-bottom:1px solid rgba(250,247,243,0.07)">
+      <div>
+        <img src="uploads/neuro-recode-primary-transparent.png" alt="Neuro Recode" style="height:34px;width:auto;display:block;margin-bottom:18px;filter:brightness(0) invert(1);opacity:0.82">
+        <p style="font-family:'Lora',Georgia,serif;font-style:italic;font-size:15px;line-height:1.6;color:rgba(250,247,243,0.5);margin-bottom:22px">Heal your mind.<br>Your life follows.</p>
+        <div style="display:flex;flex-direction:column;gap:5px">
+          <p style="font-size:13px;color:rgba(250,247,243,0.35);line-height:1.6">Neuro Recode Private Limited</p>
+          <p style="font-size:13px;color:rgba(250,247,243,0.35);line-height:1.6">UDYAM-TN-29-0062261</p>
+          <p style="font-size:13px;color:rgba(250,247,243,0.35);line-height:1.6">Registered office: Chennai</p>
+          <a href="/cdn-cgi/l/email-protection#88fbfdf8f8e7fafcc8e6edfdfae7faedebe7eceda6e1e6" style="font-size:13px;color:#D4A24C;margin-top:6px;transition:opacity 220ms" style-hover="opacity:0.7"><span class="__cf_email__" data-cfemail="d5a6a0a5a5baa7a195bbb0a0a7baa7b0b6bab1b0fbbcbb">[email&#160;protected]</span></a>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(250,247,243,0.25);margin-bottom:18px">Explore</h4>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <a href="/method" style="font-size:14px;color:rgba(250,247,243,0.52);transition:color 200ms" style-hover="color:#FAF7F3">The method</a>
+          <a href="/who-we-serve" style="font-size:14px;color:rgba(250,247,243,0.52);transition:color 200ms" style-hover="color:#FAF7F3">Who we serve</a>
+          <a href="/the-company" style="font-size:14px;color:rgba(250,247,243,0.52);transition:color 200ms" style-hover="color:#FAF7F3">The company</a>
+          <a href="/stories" style="font-size:14px;color:rgba(250,247,243,0.52);transition:color 200ms" style-hover="color:#FAF7F3">Stories</a>
+          <a href="/the-science" style="font-size:14px;color:rgba(250,247,243,0.52);transition:color 200ms" style-hover="color:#FAF7F3">The science</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(250,247,243,0.25);margin-bottom:18px">Begin</h4>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <a href="/free-training" style="font-size:14px;color:rgba(250,247,243,0.52);transition:color 200ms" style-hover="color:#FAF7F3">Free training (webinar)</a>
+          <a href="/free-training#vsl" style="font-size:14px;color:rgba(250,247,243,0.52);transition:color 200ms" style-hover="color:#FAF7F3">Free training (VSL)</a>
+          <a href="/resources" style="font-size:14px;color:rgba(250,247,243,0.52);transition:color 200ms" style-hover="color:#FAF7F3">Resources &amp; eBooks</a>
+          <a href="/contact" style="font-size:14px;color:rgba(250,247,243,0.52);transition:color 200ms" style-hover="color:#FAF7F3">Talk to our team</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(250,247,243,0.25);margin-bottom:18px">Trust</h4>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <a href="/privacy" style="font-size:14px;color:rgba(250,247,243,0.52);transition:color 200ms" style-hover="color:#FAF7F3">Privacy policy (DPDPA 2023)</a>
+          <a href="/terms" style="font-size:14px;color:rgba(250,247,243,0.52);transition:color 200ms" style-hover="color:#FAF7F3">Terms of service</a>
+          <a href="/refund-policy" style="font-size:14px;color:rgba(250,247,243,0.52);transition:color 200ms" style-hover="color:#FAF7F3">Refund policy</a>
+          <a href="/posh" style="font-size:14px;color:rgba(250,247,243,0.52);transition:color 200ms" style-hover="color:#FAF7F3">PoSH commitment</a>
+          <a href="/contact" style="font-size:14px;color:rgba(250,247,243,0.52);transition:color 200ms" style-hover="color:#FAF7F3">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div style="padding:22px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <p style="font-size:12px;color:rgba(250,247,243,0.22)">© 2026 Neuro Recode Private Limited · All Rights Reserved.</p>
+      <p style="font-size:12px;color:rgba(250,247,243,0.15)">Built in Tamil Nadu, made for the world.</p>
+      <p style="font-size:12px;font-style:italic;color:rgba(212,162,76,0.42)">"Rewire Your Mind. Rewrite Your Life."</p>
+    </div>
+  </div>
+</footer>
+</x-dc>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440}}">
+class Component extends DCLogic {
+  state = { menuOpen: false };
+
+  componentDidMount() {
+    // ── Nav: scroll → Imperial Violet ──────────────────────
+    const updateNav = () => {
+      const nav = document.querySelector('[data-nav]');
+      if (!nav) return;
+      const s = window.scrollY > 30;
+      nav.style.background = s ? '#4A1E78' : '#FAF7F3';
+      nav.style.boxShadow = s ? '0 2px 40px rgba(36,16,51,0.22)' : 'none';
+      nav.style.transition = 'background 320ms ease-out, box-shadow 320ms ease-out';
+      nav.querySelectorAll('[data-nav-links] a').forEach(a => { a.style.color = s ? 'rgba(250,247,243,0.75)' : '#5A4E66'; });
+      const cta = nav.querySelector('[data-nav-cta]');
+      if (cta) { cta.style.background = s ? '#F0BE5C' : '#4A1E78'; cta.style.color = s ? '#241033' : '#F0BE5C'; }
+      nav.querySelectorAll('[data-hamburger] span').forEach(sp => { sp.style.background = s ? '#FAF7F3' : '#241033'; });
+    };
+    window.addEventListener('scroll', updateNav, { passive: true });
+    document.querySelectorAll('[data-nav-links] a').forEach(a => {
+      a.addEventListener('mouseenter', () => { a.style.color = window.scrollY > 30 ? '#FAF7F3' : '#4A1E78'; });
+      a.addEventListener('mouseleave', () => { a.style.color = window.scrollY > 30 ? 'rgba(250,247,243,0.75)' : '#5A4E66'; });
+    });
+
+    // ── Responsive layout ────────────────────────────────────
+    const applyResponsive = () => {
+      const w = window.innerWidth;
+      const mobile = w < 640;
+      const tablet = w >= 640 && w < 1024;
+
+      const nl = document.querySelector('[data-nav-links]');
+      const nc = document.querySelector('[data-nav-cta]');
+      const hb = document.querySelector('[data-hamburger]');
+      if (nl) nl.style.display = mobile ? 'none' : 'flex';
+      if (nc) nc.style.display = mobile ? 'none' : 'inline-block';
+      if (hb) hb.style.display = mobile ? 'flex' : 'none';
+      if (!mobile) { const mm = document.querySelector('[data-mobile-menu]'); if (mm) mm.style.display = 'none'; }
+
+      const hero = document.querySelector('[data-hero]');
+      if (hero) { hero.style.padding = mobile ? '88px 20px 64px' : tablet ? '96px 32px 72px' : '112px 40px 96px'; hero.style.minHeight = mobile ? 'auto' : '88vh'; }
+      const hc = document.querySelector('[data-hero-content]');
+      if (hc) hc.style.maxWidth = mobile ? '100%' : '640px';
+
+      const secPad = mobile ? '64px 20px' : tablet ? '80px 32px' : '96px 40px';
+      document.querySelectorAll('[data-reveal]:not([data-stats-band])').forEach(el => { el.style.padding = secPad; });
+      const sb = document.querySelector('[data-stats-band]');
+      if (sb) sb.style.padding = mobile ? '56px 20px' : tablet ? '68px 32px' : '80px 40px';
+
+      document.querySelectorAll('[data-grid="3col"]').forEach(el => {
+        el.style.gridTemplateColumns = mobile ? '1fr' : tablet ? '1fr 1fr' : 'repeat(3,1fr)';
+        el.style.gap = mobile ? '20px' : '24px';
+      });
+      const sg = document.querySelector('[data-grid="3col-stats"]');
+      if (sg) {
+        sg.style.gridTemplateColumns = mobile ? '1fr' : tablet ? '1fr 1fr' : 'repeat(3,1fr)';
+        Array.from(sg.children).forEach((item, i, arr) => {
+          const notLast = i < arr.length - 1;
+          item.style.borderRight = (!mobile && !tablet && notLast) ? '1px solid rgba(250,247,243,0.07)' : 'none';
+          item.style.borderBottom = ((mobile || tablet) && notLast) ? '1px solid rgba(250,247,243,0.07)' : 'none';
+        });
+      }
+      document.querySelectorAll('[data-grid="2col"]').forEach(el => {
+        el.style.gridTemplateColumns = mobile || tablet ? '1fr' : '1fr 1fr';
+        el.style.gap = mobile ? '20px' : '28px';
+      });
+      const scg = document.querySelector('[data-grid="science"]');
+      if (scg) { scg.style.gridTemplateColumns = mobile || tablet ? '1fr' : 'auto 1fr'; scg.style.gap = mobile || tablet ? '40px' : '80px'; }
+      const fg = document.querySelector('[data-grid="4col"]');
+      if (fg) { fg.style.gridTemplateColumns = mobile ? '1fr 1fr' : tablet ? '1fr 1fr' : '1.5fr 1fr 1fr 1fr'; fg.style.gap = mobile ? '28px 20px' : tablet ? '36px 28px' : '48px'; }
+    };
+    applyResponsive();
+    window.addEventListener('resize', applyResponsive);
+
+    // ── Scroll-reveal ────────────────────────────────────────
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; io.unobserve(e.target); } });
+    }, { threshold: 0.07, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('[data-reveal]').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top >= window.innerHeight) { el.style.opacity = '0'; el.style.transform = 'translateY(28px)'; el.style.transition = 'opacity 700ms cubic-bezier(.16,1,.3,1), transform 700ms cubic-bezier(.16,1,.3,1)'; }
+      io.observe(el);
+    });
+
+  }
+
+  toggleMenu() {
+    const open = !this.state.menuOpen;
+    this.setState({ menuOpen: open });
+    const mm = document.querySelector('[data-mobile-menu]');
+    const hb = document.querySelector('[data-hamburger]');
+    if (mm) mm.style.display = open ? 'flex' : 'none';
+    if (hb) {
+      const bars = hb.querySelectorAll('span');
+      if (open) {
+        bars[0].style.transform = 'translateY(7px) rotate(45deg)';
+        bars[1].style.opacity = '0';
+        bars[2].style.transform = 'translateY(-7px) rotate(-45deg)';
+      } else {
+        bars[0].style.transform = 'none';
+        bars[1].style.opacity = '1';
+        bars[2].style.transform = 'none';
+      }
+    }
+  }
+
+  renderVals() {
+    return { toggleMenu: () => this.toggleMenu() };
+  }
+}
+</script>
+</body>
+</html>
